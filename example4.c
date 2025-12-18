@@ -1,10 +1,11 @@
+//possibly from data race bench (https://github.com/LLNL/dataracebench)
 #include<stdio.h>
-int a[100][100];
-int main()
+int aa[100][100];
+int main(int argc, char *argv[])
 {
   int i,j;
   for (i=0;i<100;i++)
     for (j=0;j<100;j++)
-      a[i][j]=a[i][j]+1;
+      aa[i][j]=aa[i][j]+1;
   return 0;
 }
