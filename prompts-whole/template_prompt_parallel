@@ -1,0 +1,46 @@
+You are an expert in OpenMP program analysis for OpenMP programs.
+Given the source code below, annotate each parallel computations with its precondition before entering 
+the parallel region, and postcondition right after the parallel computation region with C assert(). 
+Each assert() should reason about the program state at that line with respect to the variables and the results of computation beforehand.
+Make sure that each of the preconditions and postconditions is written in a single valid C assert().
+Do not add comments. Only output the code with assert(). 
+pre-condition cannot be placed in the next line of OpenMP parallel pragma construct (#pragma omp parallel).
+Do not change the code style and structure. Only insert assert().
+Be as precise as possible with assert() as they will be used to verify it against sequential codes.
+Make sure the code is compilable.
+For example, given the source code that looks like this:
+//example source code
+#include <stdlib.h>
+int main(int argc, char* argv[])
+{ 
+  int v = 0;
+  int len=100;
+  int a[len];
+  #pragma omp parallel for reduction(+: v)
+  for (int i=0;i<len;i++)
+  { 
+    v += i;
+  }     
+  return 0;
+}
+
+your output should look like this:
+//example output code
+#include <stdlib.h>
+int main(int argc, char* argv[])
+{ 
+  int v = 0;
+  int len=100;
+  int a[len];
+  assert(len == 100 && tmp == 10); //pre-condition
+  #pragma omp parallel for reduction(+: v)
+  for (int i=0;i<len;i++)
+  { 
+    v += i;
+
+  }     
+  assert(v == (len*(len-1))/2); //post-condition.
+  return 0;
+}
+
+Here is the source code that you need to annotate:

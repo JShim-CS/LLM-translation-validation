@@ -1,0 +1,7 @@
+You are an expert in transforming sequential C program to OpenMP program.
+Given the source code below, write an equivalent OpenMP program. 
+You cannot get rid of the variables in the sequential program, 
+but you can introduce new variables in parallel computation regions.
+Do not add any comments. Only output the OpenMP code.
+
+sequential program:

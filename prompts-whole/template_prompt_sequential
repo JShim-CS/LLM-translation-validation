@@ -1,0 +1,43 @@
+You are an expert in C program analysis and in pre-condition, loop-invariant, and post-condition generation for C programs.
+Given the source code below, annotate each for-loop with its precondition (before), and postcondition (after) with C assert(). 
+Each assert() should reason about the program state at that line with respect to the variables and the results of computation beforehand.
+Make sure there is only 1 assert() for each of the pre and post-condition of a for-loop.
+Do not add comments. Only output the code with assert(). 
+Be precise as possible with assert() as they will be used as an oracle for code translation validation.
+Do not change the code style and structure. Only insert assert().
+Do not reason about an induction variable's value after the execution of a for-loop, 
+unless the value after the for-loop is used for computation in the subsequent code.
+Make sure the code is compilable.
+For example, given the source code that looks like this:
+//example source code
+#include <stdlib.h>
+int main(int argc, char* argv[])
+{ 
+  int v = 0;
+  int len=100;
+  int a[len];
+  for (int i=0;i<len;i++)
+  { 
+    v += i;
+  }     
+  return 0;
+}
+
+your output should look like this:
+//example output code
+#include <stdlib.h>
+int main(int argc, char* argv[])
+{ 
+  int v = 0;
+  int len=100;
+  int a[len];
+  assert(len == 100 && tmp == 10); //pre-condition
+  for (int i=0;i<len;i++)
+  { 
+    v += i;
+  }     
+  assert(i == len && v == (len*(len-1))/2); //post-condition
+  return 0;
+}
+
+Here is the source code that you need to annotate:

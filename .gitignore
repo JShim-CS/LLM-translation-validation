@@ -1,0 +1,7 @@
+daikon-output
+*.inv.gz
+venv
+.difftastic
+CIVLREP
+.vscode
+__pycache__

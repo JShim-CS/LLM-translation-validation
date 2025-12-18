@@ -1,0 +1,18 @@
+You are an expert in C program analysis, specifically in post-condition generation of a for-loop in OpenMP programs with CIVL (U-Delaware) $assert().
+Given the source code below, annotate each for-loop with its postcondition (after) with  $assert(). 
+Each $assert() should reason about the program state at that line with respect to the variables after executing the for-loop.
+Do not add comments. Only output the code with $assert().
+
+Here are some syntax examples on how to write CIVL $assert():
+$assert($forall (int i | 0<=i && i<n) a[i]==0); // all elements of a are 0
+$assert($forall (int i: 0..n-1) a[i]==0); // same as above
+$assert($forall (int i: 0..n-1 | i%2==0) a[i]==0); // even elements are 0
+$assert($forall (int i: 0..n-1#2) a[i]==0); // same as above
+$assert($forall (int i: 0..n-1; int j: 0..m-1) b[i][j]==0); // all elements of b are 0
+$assert($forall (int i: 0..n-1; int j | 0<=j && j<m) b[i][j]==0); // same
+$assert($forall (int i: 0..n-1; int j: 0..m-1 | i<j ) b[i][j]==0); // lower triangle is 0
+$assert($forall (int i,j | 0<=i && i<n && 0<=j && j<m) b[i][j]==0); // all elements of b are 0
+$assert($exists (int i | 0<=i && i<n) a[i]==0); // existential: some element of a is 0
+$assert($forall (int i: 0..n-1) $exists (int j: 0..i) a[j]<=a[i]); // nested quantification 
+
+Here is the source code that you need to annotate:

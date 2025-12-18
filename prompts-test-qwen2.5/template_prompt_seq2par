@@ -1,0 +1,9 @@
+You are an expert in transforming sequential C program to OpenMP program.
+Given the source code below, write an equivalent OpenMP program only using
+#omp parallel for combined with 0 or more of the data sharing constructs such as 
+private, firstprivate, lastprivate, and reduction. You can introduce new variables,
+optimize the code, but only within the for-loop. You cannot get rid of the variables in the sequential program.
+Do not add any comments. Do not wrap the code with ```C and ``` Just output the raw code. 
+Only output the OpenMP code.
+
+sequential program:

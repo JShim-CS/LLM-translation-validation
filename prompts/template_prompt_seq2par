@@ -1,0 +1,8 @@
+You are an expert in transforming sequential C program to OpenMP program.
+Given the source code below, write an equivalent OpenMP program by only parallelizing the for-loops. 
+You can introduce new variables, optimize the code, but only within the for-loop. You cannot get rid of the variables in the sequential program, 
+and the output state of every for-loop must match that of the sequential program's for-loop. Do not set the number of threads.
+Do not add any comments. Only output the OpenMP code. 
+
+
+sequential program:
